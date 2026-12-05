@@ -10,6 +10,8 @@ English speakers: the plugin is Chinese-first. Issues and PRs in English are wel
 - DSH **0.2.1-rc.5 ~ 0.2.x**（已实测 0.2.2-rc.5）
 - 平台：Windows 优先验证；macOS / Linux 未验证，欢迎报兼容问题
 
+> 测试脚本用了 `--test-isolation=none`（Node 24 已验证）。如果你的 Node 版本不认识这个参数，去掉它直接跑 `node --test test/*.test.mjs` 即可。
+
 没有 `npm` 时直接用 `node` 跑脚本：
 
 ```powershell

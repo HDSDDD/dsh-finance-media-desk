@@ -18,7 +18,8 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          # 测试脚本用到 --test-isolation=none，需要较新的 Node（本地用 24 验证）
+          node-version: '24'
 
       - name: 构建客户端产物
         shell: pwsh
