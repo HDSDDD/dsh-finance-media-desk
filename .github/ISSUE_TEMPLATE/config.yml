@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 使用问题 / 讨论
+    url: https://github.com/HDSDDD/dsh-finance-media-desk/discussions
+    about: 不确定是不是 bug、想聊工作流，去 Discussions 更合适。

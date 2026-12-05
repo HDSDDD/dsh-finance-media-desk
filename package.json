@@ -1,0 +1,78 @@
+{
+  "name": "dsh-finance-media-desk",
+  "version": "0.7.1",
+  "type": "module",
+  "description": "财经自媒体工作台：一期一条生产线，从选题、大纲梳理（章节+要点+轻量参考资料）、文案逐节写作、配音（录音对时）、分镜（镜头分类+数字上屏+图表规格）、素材、切片到排期发布。旧研究数据保留兼容，界面不再展示。",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./dist/client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "src",
+    "client",
+    "dist",
+    "prompts",
+    "scripts",
+    "test",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "README.en.md",
+    "CONTRIBUTING.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-runtime"
+      ]
+    }
+  },
+  "engines": {
+    "node": ">=20",
+    "dsh": ">=0.2.1-rc.5 <0.3.0"
+  },
+  "scripts": {
+    "build": "node scripts/build-client.mjs",
+    "test": "node --test --test-isolation=none test/*.test.mjs",
+    "check:i18n": "node scripts/check-client-i18n.mjs",
+    "check:model": "node scripts/check-client-model.mjs",
+    "check": "node scripts/build-client.mjs && node --test --test-isolation=none test/*.test.mjs && node scripts/check-client-i18n.mjs && node scripts/check-client-model.mjs"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "finance",
+    "media",
+    "video",
+    "storyboard",
+    "outline",
+    "自媒体",
+    "财经",
+    "视频制作"
+  ],
+  "author": "HDSDDD",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/HDSDDD/dsh-finance-media-desk.git"
+  },
+  "homepage": "https://github.com/HDSDDD/dsh-finance-media-desk#readme",
+  "bugs": {
+    "url": "https://github.com/HDSDDD/dsh-finance-media-desk/issues"
+  }
+}

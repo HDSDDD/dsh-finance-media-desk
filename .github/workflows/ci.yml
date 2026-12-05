@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    # 插件在 Windows 上开发和验证；先保 Windows 绿，再考虑加 ubuntu（欢迎 PR）
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 构建客户端产物
+        shell: pwsh
+        run: node scripts/build-client.mjs
+
+      - name: 校验产物已提交且与源码一致
+        shell: pwsh
+        run: |
+          git diff --exit-code -- dist/client.js
+          if ($LASTEXITCODE -ne 0) {
+            throw 'dist/client.js 与 client/ 源码不一致：请运行 node scripts/build-client.mjs 并提交产物。'
+          }
+
+      - name: Host 测试
+        shell: pwsh
+        run: |
+          $files = Get-ChildItem test/*.test.mjs | ForEach-Object { $_.FullName }
+          node --test --test-isolation=none @files
+
+      - name: i18n / 旧字段检查
+        shell: pwsh
+        run: node scripts/check-client-i18n.mjs
+
+      - name: 客户端模型自检
+        shell: pwsh
+        run: node scripts/check-client-model.mjs

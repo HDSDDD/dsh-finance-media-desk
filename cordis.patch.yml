@@ -1,0 +1,4 @@
+# dsh-finance-media-desk：财经自媒体工作台（Host 半片 + Web 半片同包）
+- insert:
+    - id: finance-media-desk
+      name: 'dsh-finance-media-desk'

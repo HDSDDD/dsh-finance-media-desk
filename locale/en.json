@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Finance media desk",
+    "description": "One production line per episode: topic, outline shaping (thesis + sections + key points + light references), section-by-section script writing that flows straight from the outline (with references and an AI copilot), voice-over (clean script + section timing from the recording), storyboard (shot taxonomy + on-screen numbers + chart specs + alignment to voice), assets, clips, publishing. Organizes every video as a project, imports existing episode folders (such as D:\\Videos, read-only), and stores its data in ~/.dsh/finance-media-desk/. Legacy research data is kept for compatibility but no longer shown in the UI.",
+    "detail": "docs/DETAIL.md"
+  }
+}

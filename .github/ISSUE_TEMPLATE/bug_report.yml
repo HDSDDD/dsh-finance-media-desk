@@ -1,0 +1,82 @@
+name: Bug 报告
+description: 报告一个可复现的问题（界面、生成结果、或数据异常）
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈。请尽量把「复现步骤」写完整——这个插件大部分逻辑在你的本机跑，没有步骤很难定位。
+        **不要在 Issue 里粘贴完整的 `state.json`**（可能含你的选题与文案），只贴相关片段即可。
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: 发生了什么
+      description: 一句话说明问题；有报错文字请原样贴上。
+      placeholder: 点「AI 梳理大纲」后一直转圈，控制台报 500。
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      description: 从打开工作台开始，按顺序写清每一步。
+      placeholder: |
+        1. 新建一期
+        2. 进入「大纲」阶段，点「AI 梳理大纲」
+        3. …
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望结果 vs 实际结果
+    validations:
+      required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: 相关阶段
+      multiple: true
+      options:
+        - 选题
+        - 大纲
+        - 文案
+        - 配音
+        - 分镜
+        - 素材
+        - 切片
+        - 排期
+        - 项目列表 / 详情 / 导入
+        - 安装 / 启用 / 界面框架
+    validations:
+      required: true
+  - type: input
+    id: dsh-version
+    attributes:
+      label: DSH 版本
+      description: 桌面端「关于」或在 `~/.dsh` 的安装信息里可以看到。
+      placeholder: 0.2.2-rc.5
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: 操作系统
+      placeholder: Windows 11 23H2
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: 使用的模型
+      description: 出问题的 AI 操作当时选的模型（如果是 AI 相关问题）。
+      placeholder: deepseek-chat
+  - type: textarea
+    id: logs
+    attributes:
+      label: 日志 / 截图
+      description: |
+        可以贴：界面截图、`~/.dsh/finance-media-desk/last-ai-error.json` 内容（注意先删掉敏感文本）、
+        `host-version.json` 的 version/build 字段、浏览器控制台报错。
+    validations:
+      required: false

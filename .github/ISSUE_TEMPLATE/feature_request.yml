@@ -1,0 +1,40 @@
+name: 功能建议
+description: 提出一个改进或新能力（请先看 CONTRIBUTING 里的产品边界）
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        这个插件的定位是**辅助创作者**：AI 不替作者写整篇口播，也不做素材下载与自动发布。
+        与这个定位冲突的建议（例如「一键生成整篇讲稿」「自动剪片」）大概率不会被接受。
+  - type: textarea
+    id: problem
+    attributes:
+      label: 你遇到的真实问题
+      description: 描述场景，而不是直接给方案——真实工作流比功能清单更有说服力。
+      placeholder: 每期大纲的章节类型我总要从头改，希望能从上一期复制一套模板。
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 你建议怎么做
+  - type: dropdown
+    id: area
+    attributes:
+      label: 涉及范围
+      multiple: true
+      options:
+        - 提示词 / 生成质量
+        - 大纲
+        - 文案
+        - 配音
+        - 分镜
+        - 数据与导出
+        - 界面与交互
+        - 安装 / 兼容性
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: 你试过的替代做法
+      description: 现在是怎么绕过这个问题的？

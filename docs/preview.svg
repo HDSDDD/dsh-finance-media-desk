@@ -1,0 +1,72 @@
+<svg width="640" height="300" viewBox="0 0 640 300" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Finance media desk workspace: episode list, outline section cards, and AI outline assistant">
+  <!-- frame -->
+  <rect x="32" y="26" width="576" height="248" rx="14" stroke="#8FA39B" stroke-opacity=".45"/>
+  <!-- top bar -->
+  <line x1="32" y1="58" x2="608" y2="58" stroke="#8FA39B" stroke-opacity=".3"/>
+  <circle cx="46" cy="42" r="5" fill="#2F8F78"/>
+  <rect x="58" y="38" width="70" height="8" rx="4" fill="#8FA39B" fill-opacity=".55"/>
+  <rect x="524" y="34" width="68" height="16" rx="8" fill="#2F8F78"/>
+  <rect x="536" y="39" width="44" height="6" rx="3" fill="#FFFFFF" fill-opacity=".8"/>
+  <!-- left column -->
+  <line x1="178" y1="58" x2="178" y2="274" stroke="#8FA39B" stroke-opacity=".3"/>
+  <rect x="44" y="68" width="44" height="5" rx="2.5" fill="#8FA39B" fill-opacity=".4"/>
+  <rect x="38" y="82" width="132" height="26" rx="8" fill="#2F8F78" fill-opacity=".12"/>
+  <rect x="38" y="82" width="3" height="26" rx="1.5" fill="#2F8F78"/>
+  <circle cx="52" cy="95" r="3" fill="#2F8F78" fill-opacity=".8"/>
+  <rect x="62" y="89" width="94" height="6" rx="3" fill="#8FA39B" fill-opacity=".6"/>
+  <rect x="62" y="99" width="40" height="4" rx="2" fill="#8FA39B" fill-opacity=".3"/>
+  <circle cx="52" cy="127" r="3" fill="#8FA39B" fill-opacity=".45"/>
+  <rect x="62" y="121" width="76" height="6" rx="3" fill="#8FA39B" fill-opacity=".5"/>
+  <rect x="62" y="131" width="34" height="4" rx="2" fill="#8FA39B" fill-opacity=".25"/>
+  <circle cx="52" cy="159" r="3" fill="#8FA39B" fill-opacity=".45"/>
+  <rect x="62" y="153" width="86" height="6" rx="3" fill="#8FA39B" fill-opacity=".5"/>
+  <rect x="62" y="163" width="44" height="4" rx="2" fill="#8FA39B" fill-opacity=".25"/>
+  <circle cx="52" cy="191" r="3" fill="#8FA39B" fill-opacity=".45"/>
+  <rect x="62" y="185" width="68" height="6" rx="3" fill="#8FA39B" fill-opacity=".5"/>
+  <rect x="62" y="195" width="38" height="4" rx="2" fill="#8FA39B" fill-opacity=".25"/>
+  <circle cx="52" cy="223" r="3" fill="#8FA39B" fill-opacity=".45"/>
+  <rect x="62" y="217" width="80" height="6" rx="3" fill="#8FA39B" fill-opacity=".5"/>
+  <rect x="62" y="227" width="30" height="4" rx="2" fill="#8FA39B" fill-opacity=".25"/>
+  <rect x="38" y="244" width="132" height="22" rx="8" stroke="#2F8F78" stroke-opacity=".6" stroke-dasharray="4 3"/>
+  <rect x="82" y="252" width="44" height="6" rx="3" fill="#2F8F78" fill-opacity=".55"/>
+  <!-- middle column: thesis + section cards -->
+  <line x1="430" y1="58" x2="430" y2="274" stroke="#8FA39B" stroke-opacity=".3"/>
+  <rect x="190" y="66" width="228" height="40" rx="8" fill="#8FA39B" fill-opacity=".08" stroke="#8FA39B" stroke-opacity=".35"/>
+  <rect x="200" y="76" width="24" height="6" rx="3" fill="#2F8F78" fill-opacity=".85"/>
+  <rect x="232" y="76" width="118" height="6" rx="3" fill="#8FA39B" fill-opacity=".55"/>
+  <rect x="200" y="90" width="176" height="5" rx="2.5" fill="#8FA39B" fill-opacity=".28"/>
+  <rect x="190" y="114" width="228" height="44" rx="8" fill="#8FA39B" fill-opacity=".08" stroke="#8FA39B" stroke-opacity=".35"/>
+  <rect x="200" y="124" width="14" height="14" rx="4" fill="#8FA39B" fill-opacity=".2"/>
+  <rect x="203" y="129" width="8" height="4" rx="2" fill="#8FA39B" fill-opacity=".55"/>
+  <rect x="222" y="125" width="104" height="6" rx="3" fill="#8FA39B" fill-opacity=".6"/>
+  <rect x="222" y="139" width="164" height="4" rx="2" fill="#8FA39B" fill-opacity=".28"/>
+  <rect x="382" y="124" width="24" height="11" rx="5.5" fill="#8FA39B" fill-opacity=".22"/>
+  <rect x="190" y="166" width="228" height="44" rx="8" fill="#2F8F78" fill-opacity=".1" stroke="#2F8F78" stroke-opacity=".55"/>
+  <rect x="200" y="176" width="14" height="14" rx="4" fill="#2F8F78" fill-opacity=".3"/>
+  <rect x="203" y="181" width="8" height="4" rx="2" fill="#2F8F78" fill-opacity=".85"/>
+  <rect x="222" y="177" width="120" height="6" rx="3" fill="#8FA39B" fill-opacity=".65"/>
+  <rect x="222" y="191" width="150" height="4" rx="2" fill="#8FA39B" fill-opacity=".3"/>
+  <rect x="382" y="176" width="24" height="11" rx="5.5" fill="#2F8F78" fill-opacity=".3"/>
+  <rect x="190" y="218" width="228" height="44" rx="8" fill="#8FA39B" fill-opacity=".08" stroke="#8FA39B" stroke-opacity=".35"/>
+  <rect x="200" y="228" width="14" height="14" rx="4" fill="#8FA39B" fill-opacity=".2"/>
+  <rect x="203" y="233" width="8" height="4" rx="2" fill="#8FA39B" fill-opacity=".55"/>
+  <rect x="222" y="229" width="92" height="6" rx="3" fill="#8FA39B" fill-opacity=".6"/>
+  <rect x="222" y="243" width="172" height="4" rx="2" fill="#8FA39B" fill-opacity=".28"/>
+  <rect x="382" y="228" width="24" height="11" rx="5.5" fill="#8FA39B" fill-opacity=".22"/>
+  <!-- right column: assistant -->
+  <rect x="442" y="66" width="52" height="6" rx="3" fill="#8FA39B" fill-opacity=".5"/>
+  <rect x="442" y="82" width="150" height="34" rx="10" fill="#8FA39B" fill-opacity=".12"/>
+  <rect x="452" y="92" width="120" height="5" rx="2.5" fill="#8FA39B" fill-opacity=".45"/>
+  <rect x="452" y="103" width="88" height="4" rx="2" fill="#8FA39B" fill-opacity=".28"/>
+  <rect x="458" y="124" width="134" height="28" rx="10" fill="#2F8F78" fill-opacity=".16"/>
+  <rect x="468" y="133" width="102" height="5" rx="2.5" fill="#8FA39B" fill-opacity=".55"/>
+  <rect x="468" y="142" width="72" height="4" rx="2" fill="#8FA39B" fill-opacity=".3"/>
+  <rect x="442" y="160" width="118" height="22" rx="8" fill="#8FA39B" fill-opacity=".12"/>
+  <rect x="452" y="169" width="78" height="5" rx="2.5" fill="#8FA39B" fill-opacity=".4"/>
+  <circle cx="452" cy="196" r="3" fill="#8FA39B" fill-opacity=".4"/>
+  <circle cx="463" cy="196" r="3" fill="#8FA39B" fill-opacity=".3"/>
+  <circle cx="474" cy="196" r="3" fill="#8FA39B" fill-opacity=".2"/>
+  <rect x="442" y="234" width="150" height="30" rx="9" stroke="#8FA39B" stroke-opacity=".5"/>
+  <rect x="454" y="246" width="76" height="6" rx="3" fill="#8FA39B" fill-opacity=".25"/>
+  <circle cx="576" cy="249" r="9" fill="#2F8F78"/>
+</svg>
