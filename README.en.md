@@ -1,87 +1,93 @@
 # Finance media desk
 
+A **DeepSeek Harness** plugin that treats every finance video episode as a project on one production line.
+
+[![npm](https://img.shields.io/npm/v/dsh-finance-media-desk)](https://www.npmjs.com/package/dsh-finance-media-desk)
+[![CI](https://github.com/HDSDDD/dsh-finance-media-desk/actions/workflows/ci.yml/badge.svg)](https://github.com/HDSDDD/dsh-finance-media-desk/actions/workflows/ci.yml)
+[![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
 English | [中文](README.md)
 
-A [DeepSeek Harness](https://deepseek-harness.github.io/deepseek-harness/) plugin that treats every finance video episode as a project on one production line:
+![Finance media desk: episode list on the left, outline section cards in the middle, AI outline assistant on the right](docs/preview.svg)
 
-**topic → outline → script → voice-over → storyboard → assets → clips → publishing**
+> **Status**: 0.7.1 is a public preview. The core flow works and the Host test suite is green, but the UI has not been click-verified end to end, and routes or state shapes may still change before 1.0.
 
-Built for Chinese-language finance creators working on 10–15 minute horizontal videos, with a self-recorded voice-over and manual editing. The plugin deliberately does **not** write the whole spoken script for you: it shapes structure, audits consistency, and keeps the production state in one place.
+## What it is
 
-> **Status: 0.7.1 is a public preview (pre-release).** The core flow works and the Host test suite is green, but the UI has not been click-verified end to end, and routes or state shapes may still change before 1.0.
+A production workbench for Chinese-language finance creators making 10–15 minute horizontal videos with self-recorded narration and manual editing. Eight stages, each with a real artifact:
+
+> topic → outline → script → voice-over → storyboard → assets → clips → publishing
+
+- **One episode, one project** — assets, recording time points, shot lists and scheduling in one place
+- **The AI assists, it does not ghostwrite** — it shapes structure, critiques wording, checks numbers and splits shots
+- **Everything stays local** — `~/.dsh/finance-media-desk/`, no account, no cloud, no telemetry
 
 ## Install
 
-**Prerequisite**: DeepSeek Harness 0.2.x with a configured model. The plugin stores no API key — it uses the host's `llm` and `web` services. Web verification in the script assistant needs a configured search provider; without one it is skipped.
-
-**Plugin panel (recommended)**
-
-Open **Plugins → Install** in DSH, search `dsh-finance-media-desk`, install and enable it. A **Finance media desk** icon then appears in the left sidebar.
-
-**Command line**
+Requires DeepSeek Harness 0.2.x with a configured model. The plugin stores no API key; AI calls go through the host.
 
 ```bash
 dsh plugin add dsh-finance-media-desk
 ```
 
-Add `--profile desktop` (desktop app) or `--profile web` (web) when you need to target a profile.
+Or use **Plugins → Install** in DSH and enter the package name `dsh-finance-media-desk`.
 
-**Local checkout (development)**
+From a checkout, for development:
 
 ```bash
 dsh plugin add link:/path/to/dsh-finance-media-desk
 ```
 
-**Plugin markets**
+After enabling, open **Finance media desk** in the left sidebar, then either scan your own episode-root directory or create a new episode.
 
-DSH ships no central market. Enable the experimental custom-index bundle, then add a format-1 index URL under **Plugins → Discover → Index sources** and search for "finance media desk".
+## The eight stages
 
-First run: open the workbench, choose **Scan and import** with your own episode-root directory, or **New episode**.
+| Stage | Artifact | What the AI does |
+|---|---|---|
+| **Topic** | News hook, core question, angle, opening hook, conclusion, evidence boundaries, title candidates | Fetches links, searches the web, drafts 3–5 suggestions across rounds |
+| **Outline** | Thesis, opening strategy, section cards (kind / status / target length / key points), light references | Drafts or revises structure, keeps up to 8 revisions |
+| **Script** | Section-by-section drafts | Critiques, verifies, rewrites a selection (cites references `R` and web sources `W`) |
+| **Voice-over** | Clean recording script plus per-section time points | None — only cleaning, character counts and duration estimates |
+| **Storyboard** | Shot groups: three-axis classification, verbatim narration, on-screen numbers, chart specs, time codes | Splits shots per section; deterministic audits for numbers and sources |
+| **Assets** | Asset index (code / type / purpose / source / status) | None |
+| **Clips** | Selected passages with time windows | None |
+| **Publishing** | Platform, publish time, cover, review flags, post-publish metrics | None |
 
-> Data lives in `~/.dsh/finance-media-desk/` (`state.json`, version snapshots, cache). Uninstalling the plugin does not delete it — back the directory up before upgrading.
+## What it deliberately does not do
 
-## What each stage does
-
-| Stage | Output |
-|---|---|
-| **Topic** | News hook, core question, audience, opening hook, angle, conclusion, evidence boundaries, title candidates; optional AI topic assistant |
-| **Outline** | One outline per episode: thesis, opening strategy, and section cards (title, kind, status, target characters, key points, reference IDs), plus an AI outline assistant and light references |
-| **Script** | Co-writing, one section at a time, driven by the outline; left outline navigation, right reference panel and AI copilot (`R` = outline reference, `W` = live web verification) |
-| **Voice-over** | Clean recording script (citation marks and Markdown stripped) with per-section character counts and estimates; mark time points per section or per segment |
-| **Storyboard** | Shot groups classified on three axes (content type / production route / evidence nature); narration quoted verbatim; every spoken number on screen; chart specs with unit, period and source; alignment to the actual voice-over timing |
-| **Assets** | Asset index with codes (`P01`, `T01`, `B04b`…), type, purpose, source, local file, status |
-| **Clips** | Selected passages with time windows, tagged for main cut / clip / cover |
-| **Publish** | Schedule and publishing checklist per platform |
-
-Deterministic audits run without calling a model: narration coverage, on-screen numbers, chart value/source consistency, unknown evidence or assets, and stale script/voice after edits.
+- Write the whole spoken script for you — the script is the creator's work
+- Download assets, check copyright, or render a finished video
+- Publish to any platform automatically
+- Upload recordings (they play locally in the browser; only file name and time points are stored)
+- Store or accept any API key
 
 ## Data and privacy
 
-- All state is local: `~/.dsh/finance-media-desk/state.json` (4 MB cap), `state.bak.json`, `versions/<episode>/` (last 20 snapshots), `cache/`.
-- Imported episode folders are **read-only**: only directory names, file names, sizes and mtimes are scanned. Files are written only when you explicitly choose *Save to episode folder* (`文案素材\`, `分镜\`).
-- Recordings are never copied or uploaded; they play locally in the browser. Only file name, duration and time points are stored.
-- Outline references keep text only (8000 characters each); no separate library, no citation audit in this flow.
-- Legacy research data (`stages.research`, old `研究资料\` / `研究\` folders) is kept for compatibility but no longer shown in the UI.
-
-## Compatibility and limits
-
-- DSH `>=0.2.1-rc.5 <0.3.0`, Node `>=20`. Developed and verified on Windows; macOS and Linux are untested.
-- PDF/DOC text extraction (legacy research flow only) relies on a local Microsoft Word installation via COM.
-- No TTS, speech recognition or forced alignment; section-level time points only, with per-shot proportional distribution that you can edit.
-- No asset downloading, no copyright checks, no rendered charts or video, no automatic publishing.
-- Search in the reference panel is lexical (Chinese bigrams), not semantic.
+- All state lives in `~/.dsh/finance-media-desk/`: `state.json` (4 MB cap), `versions/` (last 20 snapshots), `cache/`
+- Imported episode folders are **read-only**; files are written only when you explicitly choose *Save to episode folder*
+- Uninstalling the plugin does not delete data — back the directory up before upgrading
+- No telemetry. Network access happens only when you explicitly use web verification, through the host's search and model services
 
 ## Development
 
 ```bash
-npm run build        # rebuild dist/client.js from client/*.js
-npm test             # node --test --test-isolation=none test/*.test.mjs
+npm run build        # regenerate dist/client.js from client/*.js (never edit the bundle)
+npm test             # Host tests (161)
 npm run check:i18n   # client i18n and legacy-field checks
 npm run check:model  # client model / migration self-check
 npm run check        # all of the above
 ```
 
-Without npm, call the scripts directly with `node`. The client bundle is generated — never edit `dist/client.js` by hand. See [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/DESIGN.md](docs/DESIGN.md).
+Changing `client/` requires a rebuild; changing a JSON contract requires updating both the Host and the client normalizers. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Documentation
+
+| Document | Contents |
+|---|---|
+| [docs/MANUAL.zh.md](docs/MANUAL.zh.md) | Full manual (Chinese): every stage, AI assistants, prompt engineering, data layout, boundaries |
+| [docs/DESIGN.md](docs/DESIGN.md) | UI specification, spacing and palette, acceptance checklist (Chinese) |
+| [CHANGELOG.md](CHANGELOG.md) | Release-by-release changes |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Development workflow, product boundaries, pre-PR checks |
 
 ## License
 
